@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Televisión Creativa Honduras - Tu mundo, tu propia visión</title>
+    
+    <!-- SEO Básico -->
+    <meta name="description" content="Disfruta de la mejor programación de Televisión Creativa totalmente gratis. Streaming en HD, contenido variado y entretenimiento para toda la familia.">
+    <meta name="keywords" content="Televisión Creativa Honduras, TV en vivo, Honduras, Streaming gratis, Entretenimiento, Televisión Digital">
+    <meta name="author" content="Televisión Creativa">
+    <link rel="canonical" href="https://tctvhonduras.com">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tctvhonduras.com">
+    <meta property="og:title" content="Televisión Creativa Honduras - Tu mundo, tu propia visión">
+    <meta property="og:description" content="Mira nuestra programación en vivo totalmente gratis desde cualquier dispositivo.">
+    <meta property="og:image" content="logo-television-creativa.webp">
+
+    <!-- Twitter / X -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://tctvhonduras.com">
+    <meta property="twitter:title" content="Televisión Creativa Honduras - Tu mundo, tu propia visión">
+    <meta property="twitter:description" content="Mira nuestra programación en vivo totalmente gratis desde cualquier dispositivo.">
+    <meta property="twitter:image" content="logo-television-creativa.webp">
+
+    <!-- Librería para reproducir HLS (.m3u8) -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos de Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --purple-brand: #662D91;
+            --yellow-brand: #FFF200;
+            --red-brand: #ED1C24;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes kenburns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        .zoom-bg {
+            animation: kenburns 15s ease-in-out infinite alternate;
+        }
+
+        .slider-container {
+            position: relative;
+            height: 75vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(15,15,15,1) 100%);
+        }
+
+        .video-glow {
+            box-shadow: 0 0 30px rgba(102, 45, 145, 0.4);
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .social-icon:hover {
+            color: var(--yellow-brand);
+            transform: translateY(-3px);
+        }
+
+        .brand-logo {
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+        }
+
+        .ad-banner {
+            max-width: 600px;
+            height: auto;
+            aspect-ratio: 600 / 200;
+            transition: transform 0.3s ease;
+        }
+
+        .ad-banner:hover {
+            transform: scale(1.02);
+        }
+
+        .play-store-btn {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .play-store-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .apk-download-link {
+            transition: all 0.3s ease;
+        }
+
+        .apk-download-link:hover {
+            color: var(--yellow-brand);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Slider -->
+    <section class="slider-container">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <div class="absolute inset-0 zoom-bg bg-center bg-cover" style="background-image: url('slider1.webp');"></div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide">
+            <div class="absolute inset-0 zoom-bg bg-center bg-cover" style="background-image: url('slider2.webp');"></div>
+        </div>
+
+        <!-- Capa de texto y Logo -->
+        <div class="absolute inset-0 hero-overlay flex flex-col justify-center items-center text-center px-6 pt-10">
+            <!-- Logo Centrado -->
+            <div class="mb-6">
+                <img src="logo-tctv.webp" 
+                     alt="Televisión Creativa Logo" 
+                     class="brand-logo w-32 md:w-40 h-auto rounded-2xl">
+            </div>
+            
+            <p class="text-gray-200 text-lg md:text-xl max-w-2xl mb-8 drop-shadow-lg font-medium">
+                Disfruta de la mejor programación totalmente gratis en tu dispositivo.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección del Reproductor -->
+    <main class="max-w-5xl mx-auto px-4 -mt-16 relative z-30 pb-10">
+        <div class="video-glow rounded-2xl overflow-hidden bg-black border border-white/10">
+            <div class="aspect-video w-full bg-black relative">
+                <video id="main-video" class="w-full h-full" controls playsinline></video>
+            </div>
+        </div>
+
+        <!-- Información adicional debajo del video -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white/5 p-6 rounded-xl border border-white/5">
+                <h3 class="text-[#FFF200] font-bold mb-2">Programación</h3>
+                <p class="text-sm text-gray-400">Contenido variado las 24 horas del día para toda la familia.</p>
+            </div>
+            <div class="bg-white/5 p-6 rounded-xl border border-white/5">
+                <h3 class="text-[#FFF200] font-bold mb-2">HD Streaming</h3>
+                <p class="text-sm text-gray-400">Calidad de alta definición optimizada para tu conexión móvil.</p>
+            </div>
+            <div class="bg-white/5 p-6 rounded-xl border border-white/5">
+                <h3 class="text-[#FFF200] font-bold mb-2">Interactividad</h3>
+                <p class="text-sm text-gray-400">Conéctate con nosotros a través de nuestras redes sociales.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer con Descarga, Banner Publicitario y Redes Sociales -->
+    <footer class="py-12 text-center border-t border-white/5 bg-black/50">
+        
+        <!-- Botón Google Play Store y Descarga APK -->
+        <div class="flex flex-col items-center mb-8 px-4">
+            <p class="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-4">Nuestra App Oficial</p>
+            
+            <!-- Google Play -->
+            <a href="https://play.google.com/store/apps/details?id=com.television.creativa.app" 
+               target="_blank" 
+               class="play-store-btn inline-block mb-4">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+                     alt="Disponible en Google Play" 
+                     class="h-14 w-auto">
+            </a>
+        </div>
+
+        <!-- Banner Publicitario Centrado -->
+        <div class="flex flex-col items-center mb-10 px-4">
+            <p class="text-[#FFF200] text-sm font-bold uppercase tracking-widest mb-4">Anúnciate con nosotros</p>
+            <a href="https://wa.me/50498446618?text=Hola,%20deseo%20pedir%20información%20sobre%20cómo%20anunciarme%20en%20la%20programación%20del%20canal%20Televisión%20Creativa." 
+               target="_blank" 
+               class="block group">
+                <img src="banner-publicidad.webp" 
+                     alt="Publicidad Televisión Creativa" 
+                     class="ad-banner rounded-xl border border-white/20 shadow-2xl object-cover">
+            </a>
+        </div>
+
+        <div class="flex justify-center flex-wrap gap-6 md:gap-8 mb-6 px-4">
+            <!-- Facebook -->
+            <a href="#" class="social-icon" aria-label="Facebook" target="_blank">
+                <i data-lucide="facebook" class="w-8 h-8"></i>
+            </a>
+            <!-- X (Twitter) -->
+            <a href="https://x.com/TCtvHonduras" class="social-icon" aria-label="X" target="_blank">
+                <i data-lucide="twitter" class="w-8 h-8"></i>
+            </a>
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@tctvtelevisioncreativa5215" class="social-icon" aria-label="YouTube" target="_blank">
+                <i data-lucide="youtube" class="w-8 h-8"></i>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/5045555555" class="social-icon" aria-label="WhatsApp" target="_blank">
+                <i data-lucide="message-circle" class="w-8 h-8"></i>
+            </a>
+            <!-- Correo -->
+            <a href="mailto:televisioncreativa@hotmail.com" class="social-icon" aria-label="Correo">
+                <i data-lucide="mail" class="w-8 h-8"></i>
+            </a>
+        </div>
+        <p class="text-gray-500 text-sm">© 2026 Televisión Creativa. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // --- LÓGICA DEL REPRODUCTOR ---
+        const video = document.getElementById('main-video');
+        const videoSrc = 'https://video.trn-network.com:3623/live/televisioncreativalive.m3u8';
+
+        if (Hls.isSupported()) {
+            const hls = new Hls();
+            hls.loadSource(videoSrc);
+            hls.attachMedia(video);
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = videoSrc;
+        }
+
+        // --- LÓGICA DEL SLIDER ---
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 6000);
+    </script>
+</body>
+</html>
